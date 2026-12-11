@@ -26,9 +26,10 @@ const experience = <Experience>[
     monogram: 'C5',
     logoAsset: 'assets/images/companies/cloudsoft5_logo.jpeg',
     shortName: 'CloudSoft5',
-    role: 'Flutter Developer',
+    role: 'Senior Flutter Developer',
     location: 'Cairo, Egypt',
     start: YearMonth(2024, 12),
+    promotions: [Promotion(from: 'Flutter Developer', at: YearMonth(2025, 12))],
     highlights: [
       'Engineered and released 20+ ERP+ suite apps spanning HR, CRM, POS, PM, FM, Accounting, Real Estate, and Legal modules.',
       'Grew flagship app HR ERP+ Tracking to 10,000+ installs on Google Play within the first year of launch.',

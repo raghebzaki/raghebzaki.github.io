@@ -80,7 +80,7 @@ void main() {
     await pumpSection(tester, SectionId.timeline);
     const metas = [
       'Senior Flutter Developer (Part-time) · Aug 2026 – Present',
-      'Flutter Developer · Dec 2024 – Present',
+      'Senior Flutter Developer · Dec 2024 – Present',
       'Flutter Developer · Sep 2024 – Jan 2025',
       'Flutter Developer · Jun 2023 – Sep 2025',
       'Flutter Developer · Aug 2021 – Dec 2021',
@@ -108,6 +108,18 @@ void main() {
         tester.getTopLeft(inCard(0, pill(label))).dx,
     ];
     expect([...xs]..sort(), xs);
+  });
+
+  testWidgets('CloudSoft5 shows the promotion pill', (tester) async {
+    await pumpSection(tester, SectionId.timeline);
+    expect(
+      inCard(1, pill('Promoted from Flutter Developer · Dec 2025')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: cards, matching: find.textContaining('Promoted')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Coddiv shows both engagement pills and locations', (
