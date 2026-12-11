@@ -117,6 +117,8 @@ class _RoleBody extends StatelessWidget {
                 '${engagement.type.label} · ${engagement.start.label} – '
                 '${engagement.end?.label ?? 'Present'}',
               ),
+            for (final promotion in experience.promotions)
+              TagPill(promotion.label),
           ],
         ),
         const SizedBox(height: AppSpacing.s16),

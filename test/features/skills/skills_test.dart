@@ -131,6 +131,7 @@ void main() {
         'Clean Architecture',
         'BLoC',
         'Cubit',
+        'Riverpod',
         'Provider',
         'SOLID Principles',
         'Design Patterns',
@@ -152,6 +153,8 @@ void main() {
         'HTTP',
         'WebSockets',
         'Firebase (FCM, Auth)',
+        'Google Maps & OpenStreetMap',
+        'Agora (Video & Voice)',
         'JSON Serialization',
         'Interceptors',
       ]);
@@ -169,7 +172,7 @@ void main() {
         'Swagger',
         'Figma',
       ]);
-      expect(categories.map((c) => c.skills.length), [8, 7, 7, 12]);
+      expect(categories.map((c) => c.skills.length), [9, 7, 9, 12]);
       for (final c in categories) {
         expect(c.skills.toSet(), hasLength(c.skills.length), reason: c.id);
       }
@@ -259,7 +262,7 @@ void main() {
           findsNWidgets(c.skills.length),
         );
       }
-      expect(find.byType(SkillPill), findsNWidgets(34));
+      expect(find.byType(SkillPill), findsNWidgets(37));
     });
 
     testWidgets('each card has its icon badge', (tester) async {

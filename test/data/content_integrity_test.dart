@@ -5,6 +5,7 @@ import 'package:ragheb_portfolio/data/static_portfolio_repository.dart';
 import 'package:ragheb_portfolio/domain/entities/experience.dart';
 import 'package:ragheb_portfolio/domain/entities/profile.dart';
 import 'package:ragheb_portfolio/domain/entities/project.dart';
+import 'package:ragheb_portfolio/domain/entities/year_month.dart';
 
 int _prefix(String label) =>
     int.parse(RegExp(r'^\d+').firstMatch(label)!.group(0)!);
@@ -110,6 +111,21 @@ void main() {
       cpc.highlights.first,
       startsWith('Co-engineering and scaling the ZCreatorz'),
     );
+  });
+
+  test('CloudSoft5: Senior after a promotion one year in', () {
+    final c5 = repo.experience[1];
+    expect(c5.company, 'CloudSoft5');
+    expect(c5.role, 'Senior Flutter Developer');
+    expect(c5.isCurrent, isTrue);
+    expect(c5.period, 'Dec 2024 – Present');
+    expect(c5.promotions, const [
+      Promotion(from: 'Flutter Developer', at: YearMonth(2025, 12)),
+    ]);
+    expect(c5.promotions.single.at.isAfter(c5.start), isTrue);
+    for (final e in repo.experience.where((e) => e != c5)) {
+      expect(e.promotions, isEmpty, reason: e.company);
+    }
   });
 
   test('store links are https', () {

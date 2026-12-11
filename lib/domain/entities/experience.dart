@@ -21,6 +21,23 @@ class Engagement extends Equatable {
   List<Object?> get props => [type, start, end];
 }
 
+/// A step up inside the same company, e.g. Flutter Developer -> Senior.
+class Promotion extends Equatable {
+  const Promotion({required this.from, required this.at});
+
+  /// The title held before the promotion.
+  final String from;
+
+  /// The month the new title started.
+  final YearMonth at;
+
+  /// e.g. `Promoted from Flutter Developer · Dec 2025`.
+  String get label => 'Promoted from $from · ${at.label}';
+
+  @override
+  List<Object?> get props => [from, at];
+}
+
 class Experience extends Equatable {
   const Experience({
     required this.company,
@@ -31,6 +48,7 @@ class Experience extends Equatable {
     this.end,
     this.employmentType,
     this.engagements = const [],
+    this.promotions = const [],
     required this.highlights,
     required this.companyUrl,
     required this.monogram,
@@ -59,6 +77,9 @@ class Experience extends Equatable {
   /// `null` means the role is current ("Present").
   final YearMonth? end;
   final List<Engagement> engagements;
+
+  /// Earlier titles at this company; [role] is the current (or last) one.
+  final List<Promotion> promotions;
   final List<String> highlights;
 
   bool get isCurrent => end == null;
@@ -76,6 +97,7 @@ class Experience extends Equatable {
     end,
     employmentType,
     engagements,
+    promotions,
     highlights,
     companyUrl,
     monogram,
